@@ -55,6 +55,12 @@ vim.api.nvim_create_autocmd('PackChanged', {
       vim.cmd 'TSUpdate'
       return
     end
+
+    if name == 'fff.nvim' then
+      if not ev.data.active then vim.cmd.packadd 'fff.nvim' end
+      require('fff.download').download_or_build_binary()
+      return
+    end
   end,
 })
 

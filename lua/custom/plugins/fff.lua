@@ -1,13 +1,3 @@
-vim.api.nvim_create_autocmd('PackChanged', {
-  callback = function(ev)
-    local name, kind = ev.data.spec.name, ev.data.kind
-    if name == 'fff.nvim' and (kind == 'install' or kind == 'update') then
-      if not ev.data.active then vim.cmd.packadd 'fff.nvim' end
-      require('fff.download').download_or_build_binary()
-    end
-  end,
-})
-
 vim.pack.add { 'https://github.com/dmtrKovalenko/fff.nvim' }
 
 -- Create an empty highlight group to counteract Catppuccin's CursorLine conflicting highlight group
