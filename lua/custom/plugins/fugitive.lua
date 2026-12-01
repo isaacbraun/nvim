@@ -1,3 +1,5 @@
+# The auth information for Rhubarb lives in ~/.netrc
+
 vim.g.github_enterprise_urls = { 'https://devtopia.esri.com' }
 
 vim.pack.add {
